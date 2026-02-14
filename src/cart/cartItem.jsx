@@ -8,8 +8,8 @@ export default function CartItem ({ item, addToCart, removeFromCart }) {
             </div>
             <CartItemQuant
                 item = {item}
+                 addToCart = {addToCart}
                 removeFromCart = {removeFromCart}
-                addToCart = {addToCart}
             />
         </li>
     );
