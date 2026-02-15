@@ -1,4 +1,4 @@
-export default function CartItenQuant ({item, addToCart, removeFromCart}) {
+export default function CartItemQuant ({item, addToCart, removeFromCart}) {
 return (
         <div className = "cart-item-quantity">
             <button onClick = {() => removeFromCart(item)}>-</button>

@@ -3,7 +3,7 @@ export default function Plant ({ plant, addToCart }) {
         <li className = "plant">
             <figure>{plant.image}</figure>
             <h3>{plant.name}</h3>
-            <button onClick = {() => addToCard(plants)}>Add To Cart</button>
+            <button onClick = {() => addToCart(plants)}>Add To Cart</button>
         </li>
     ); 
 }

@@ -2,7 +2,7 @@ import  { CartItem } from "./cartItem.jsx"
 
 import "./cart.css"
 
-export default function Cart ({}) {
+export default function Cart ({cart, addToCart, removeFromCart}) {
     return (
         <section className = "cart">
             <h2>Cart</h2>
@@ -16,7 +16,7 @@ export default function Cart ({}) {
                         key={item.id}
                         item={item}
                         addToCart={addToCart}
-                        removeFromCart={addToCart}
+                        removeFromCart={removeFromCart}
                     />  
                 ))}
             </ul>

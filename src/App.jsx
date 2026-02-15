@@ -1,8 +1,22 @@
-import PLANTS from "./data"
 import { useState } from "react";
-import Plants from "./components/Plants/Plants";
-import Cart from "./components/Cart/Cart";
 
+const PLANTS = [
+  { id: 1, image: "🌿", name: "Fern" },
+  { id: 2, image: "🌵", name: "Cactus" },
+  { id: 3, image: "🌻", name: "Sunflower" },
+  { id: 4, image: "🍀", name: "Clover" },
+  { id: 5, image: "🌺", name: "Hibiscus" },
+  { id: 6, image: "🌱", name: "Sprout" },
+  { id: 7, image: "🎍", name: "Bamboo" },
+  { id: 8, image: "🌾", name: "Wheat" },
+  { id: 9, image: "🌷", name: "Tulip" },
+  { id: 10, image: "🌳", name: "Oak Tree" },
+  { id: 11, image: "🌴", name: "Palm Tree" },
+  { id: 12, image: "🍄", name: "Mushroom" },
+  { id: 13, image: "🌹", name: "Rose" },
+  { id: 14, image: "🥀", name: "Wilted Rose" },
+  { id: 15, image: "🪴", name: "Potted Plant" },
+];
 
 export default function App() {
   const [cart, setCart] = useState([]);
@@ -22,12 +36,13 @@ export default function App() {
       );
     });
   }
-function changeQuantity (id, delta) {
+
+  function updateCartItemQuantity(id, changeQuant) {
     setCart((prevCart) =>
       prevCart
         .map((item) =>
           item.id === id
-            ? { ...item, quantity: item.quantity + delta }
+            ? { ...item, quantity: item.quantity + changeQuant }
             : item
         )
         .filter((item) => item.quantity > 0)
@@ -35,21 +50,31 @@ function changeQuantity (id, delta) {
   }
 
   return (
-    <> 
-    <h1>proper plants</h1>
-      <Plants plants={PLANTS} cart={cart} onAddToCart={addToCart} />
-        <Cart
-         cart = {cart}
-          onChnageQuanity = {changeQuantity}/>
-          /</>
+    <div>
+      <h1>Plant Shop</h1>
+
+      <h2>Plants</h2>
+      {PLANTS.map((plant) => (
+        <div key={plant.id}>
+          {plant.image} {plant.name}
+          <button onClick={() => addToCart(plant)}>
+            Add to Cart
+          </button>
+        </div>
+      ))}
+
+      <h2>Cart</h2>
+      {cart.map((item) => (
+        <div key={item.id}>
+          {item.name} (x{item.quantity})
+          <button onClick={() => updateCartItemQuantity(item.id, 1)}>
+            +
+          </button>
+          <button onClick={() => updateCartItemQuantity(item.id, -1)}>
+            -
+          </button>
+        </div>
+      ))}
+    </div>
   );
 }
-
-  //   <> 
-  //   <h1>proper plants</h1>
-  //     <Plants plants={PLANTS} </figure>
-  //       <Cart
-  //        cart = {cart}
-  //         onChnageQuanity = {changeQuantity}/>
-  //         /</>
-  // );
